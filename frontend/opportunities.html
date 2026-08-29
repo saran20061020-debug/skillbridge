@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Opportunities | SkillBridge</title>
+
+    <link rel="stylesheet" href="opportunities.css">
+    <script src="api.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            Skill<span>Bridge</span>
+        </a>
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="skills.html" class="nav-item">
+                <span>🧠</span>
+                Skill Mapping
+            </a>
+
+            <a href="domain.html" class="nav-item">
+                <span>🎯</span>
+                Find My Domain
+            </a>
+
+            <a href="opportunities.html" class="nav-item active">
+                <span>💼</span>
+                Opportunities
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="nav-item">
+                <span>←</span>
+                Home
+            </a>
+
+            <a href="login.html" class="logout" onclick="Auth.clearSession()">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="page-label">
+                    OPPORTUNITIES
+                </p>
+
+                <h1>
+                    Find Your Next <span>Opportunity</span>
+                </h1>
+
+                <p class="subtitle">
+                    Internships, projects and jobs matched to your skills.
+                </p>
+
+            </div>
+
+            <a href="dashboard.html" class="back-btn">
+                ← Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- SEARCH -->
+
+        <section class="search-section">
+
+            <div class="search-box">
+                <span>🔍</span>
+                <input
+                    type="text"
+                    id="searchInput"
+                    placeholder="Search by title, company or skill..."
+                >
+            </div>
+
+            <select id="typeFilter">
+                <option value="">All Types</option>
+                <option value="internship">Internship</option>
+                <option value="project">Project</option>
+                <option value="job">Job</option>
+            </select>
+
+        </section>
+
+
+        <!-- AI BANNER -->
+
+        <section class="match-banner">
+
+            <div class="match-icon">🎯</div>
+
+            <div>
+                <p>AI SKILL MATCHING</p>
+                <h2 id="bannerText">Showing opportunities based on your saved skills.</h2>
+                <span id="bannerSubtext">Update your skills anytime for better matches.</span>
+            </div>
+
+        </section>
+
+
+        <!-- RESULTS -->
+
+        <div class="results-header">
+
+            <div>
+                <p>RESULTS</p>
+                <h2 id="resultsCount">Loading opportunities…</h2>
+            </div>
+
+            <span id="resultsHint"></span>
+
+        </div>
+
+        <div class="opportunity-grid" id="opportunityGrid">
+            <p class="opportunity-info">Loading...</p>
+        </div>
+
+    </main>
+
+
+    <!-- ================= MODAL ================= -->
+
+    <div class="modal" id="detailModal">
+
+        <div class="modal-box">
+
+            <button class="close-btn" onclick="closeModal()">×</button>
+
+            <div class="modal-icon" id="modalIcon">💼</div>
+
+            <p class="modal-label" id="modalType">INTERNSHIP</p>
+
+            <h2 id="modalTitle">Opportunity Title</h2>
+            <p class="modal-company" id="modalCompany">Company · Location</p>
+
+            <div class="modal-match">
+                <strong id="modalMatch">0%</strong>
+                <span>Skill Match</span>
+            </div>
+
+            <p class="modal-description" id="modalDescription">
+                Description...
+            </p>
+
+            <div class="skills" id="modalSkills" style="margin-bottom: 22px;"></div>
+
+            <button class="apply-btn" id="applyBtn" onclick="applyToOpportunity()">
+                Apply Now
+            </button>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        Auth.requireLogin();
+
+        const typeIcons = { internship: "💻", project: "🎨", job: "💼" };
+        const logoColors = ["", "purple", "orange", "blue", "green", "red"];
+
+        let opportunities = [];
+        let activeOpportunityId = null;
+
+        function initials(text) {
+
+            if (!text) return "?";
+
+            return text
+                .trim()
+                .split(/\s+/)
+                .map(part => part.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join("");
+
+        }
+
+        function renderGrid(list) {
+
+            const grid = document.getElementById("opportunityGrid");
+
+            document.getElementById("resultsCount").textContent =
+                list.length + (list.length === 1 ? " Opportunity" : " Opportunities");
+
+            if (!list.length) {
+                grid.innerHTML = '<p class="opportunity-info">No opportunities match your search.</p>';
+                return;
+            }
+
+            grid.innerHTML = list.map((o, index) => `
+                <div class="opportunity-card">
+
+                    <div class="card-top">
+                        <div class="company-logo ${logoColors[index % logoColors.length]}">
+                            ${initials(o.company_name)}
+                        </div>
+                        <span class="type ${o.type}">${o.type.toUpperCase()}</span>
+                    </div>
+
+                    <div class="company-name">${o.company_name}</div>
+                    <h3>${o.title}</h3>
+                    <div class="location">📍 ${o.location || "Remote"}</div>
+
+                    <div class="skills">
+                        ${o.skills.slice(0, 4).map(s => `<span>${s}</span>`).join("")}
+                    </div>
+
+                    <div class="card-bottom">
+                        <div class="match-score">
+                            <strong>${o.match_percent}%</strong>
+                            <small>Match</small>
+                        </div>
+                        <button onclick="openModal(${o.id})">View Details →</button>
+                    </div>
+
+                </div>
+            `).join("");
+
+        }
+
+        function applyFilters() {
+
+            const query = document.getElementById("searchInput").value.trim().toLowerCase();
+            const type = document.getElementById("typeFilter").value;
+
+            const filtered = opportunities.filter(o => {
+
+                const matchesType = !type || o.type === type;
+
+                const haystack = [o.title, o.company_name, ...(o.skills || [])]
+                    .join(" ")
+                    .toLowerCase();
+
+                const matchesQuery = !query || haystack.includes(query);
+
+                return matchesType && matchesQuery;
+
+            });
+
+            renderGrid(filtered);
+
+        }
+
+        async function loadOpportunities() {
+
+            try {
+
+                const data = await Api.getOpportunities();
+                opportunities = data.opportunities || [];
+
+                document.getElementById("bannerText").textContent =
+                    `You match ${data.overall_match_percent || 0}% on average across ${opportunities.length} opportunities.`;
+
+                document.getElementById("bannerSubtext").textContent =
+                    opportunities.length
+                        ? "Sorted by best match to your saved skills."
+                        : "Add skills to your profile to see matches.";
+
+                applyFilters();
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        }
+
+        function openModal(id) {
+
+            const o = opportunities.find(item => item.id === id);
+            if (!o) return;
+
+            activeOpportunityId = id;
+
+            document.getElementById("modalIcon").textContent = typeIcons[o.type] || "💼";
+            document.getElementById("modalType").textContent = o.type.toUpperCase();
+            document.getElementById("modalTitle").textContent = o.title;
+            document.getElementById("modalCompany").textContent =
+                `${o.company_name} · ${o.location || "Remote"}`;
+            document.getElementById("modalMatch").textContent = o.match_percent + "%";
+            document.getElementById("modalDescription").textContent =
+                o.description || "No description provided.";
+            document.getElementById("modalSkills").innerHTML =
+                (o.skills || []).map(s => `<span>${s}</span>`).join("");
+
+            const applyBtn = document.getElementById("applyBtn");
+            applyBtn.disabled = false;
+            applyBtn.textContent = o.applied ? "Applied ✓" : "Apply Now";
+
+            document.getElementById("detailModal").classList.add("show");
+
+        }
+
+        function closeModal() {
+            document.getElementById("detailModal").classList.remove("show");
+        }
+
+        async function applyToOpportunity() {
+
+            if (!activeOpportunityId) return;
+
+            const applyBtn = document.getElementById("applyBtn");
+            applyBtn.disabled = true;
+            applyBtn.textContent = "Applying...";
+
+            try {
+
+                await Api.applyOpportunity(activeOpportunityId);
+                applyBtn.textContent = "Applied ✓";
+
+                const o = opportunities.find(item => item.id === activeOpportunityId);
+                if (o) o.applied = true;
+
+            } catch (err) {
+
+                alert(err.message);
+                applyBtn.disabled = false;
+                applyBtn.textContent = "Apply Now";
+
+            }
+
+        }
+
+        document.getElementById("searchInput").addEventListener("input", applyFilters);
+        document.getElementById("typeFilter").addEventListener("change", applyFilters);
+        document.getElementById("detailModal").addEventListener("click", (event) => {
+            if (event.target.id === "detailModal") closeModal();
+        });
+
+        loadOpportunities();
+
+    </script>
+
+</body>
+
+</html>

@@ -1,0 +1,564 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #071A17;
+    color: #F5FFFA;
+}
+
+
+/* ================= NAVBAR ================= */
+
+header {
+    width: 100%;
+    border-bottom: 1px solid rgba(124, 232, 181, 0.12);
+}
+
+.navbar {
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    color: #F5FFFA;
+    text-decoration: none;
+    font-size: 27px;
+    font-weight: 700;
+}
+
+.logo span,
+.footer-logo span {
+    color: #19C37D;
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    color: #9FB5AD;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #7CE8B5;
+}
+
+.login-btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+
+    color: #071A17 !important;
+
+    background: linear-gradient(
+        135deg,
+        #19C37D,
+        #0B8F70
+    );
+}
+
+
+/* ================= HERO ================= */
+
+.hero {
+    max-width: 1200px;
+    min-height: 650px;
+    margin: auto;
+    padding: 80px 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 600px;
+}
+
+.tagline {
+    color: #7CE8B5;
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: 58px;
+    line-height: 1.1;
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    background: linear-gradient(
+        90deg,
+        #19C37D,
+        #7CE8B5
+    );
+
+    -webkit-background-clip: text;
+    color: transparent;
+}
+
+.hero-text {
+    color: #9FB5AD;
+    font-size: 18px;
+    line-height: 1.7;
+    max-width: 520px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+    display: inline-block;
+
+    padding: 14px 22px;
+    border-radius: 10px;
+
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.primary-btn {
+    color: #071A17;
+
+    background: linear-gradient(
+        135deg,
+        #19C37D,
+        #0B8F70
+    );
+}
+
+.secondary-btn {
+    color: #D8EEE5;
+    border: 1px solid #285247;
+}
+
+
+/* ================= HERO CARD ================= */
+
+.hero-card {
+    width: 360px;
+    padding: 28px;
+
+    border-radius: 22px;
+
+    background: rgba(13, 40, 34, 0.9);
+    border: 1px solid #285247;
+
+    box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.35);
+}
+
+.card-top {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    margin-bottom: 30px;
+}
+
+.card-top span {
+    font-size: 28px;
+}
+
+.card-top p {
+    color: #D8EEE5;
+    font-weight: 600;
+}
+
+.match-title {
+    color: #9FB5AD;
+    font-size: 14px;
+}
+
+.match-score {
+    color: #7CE8B5;
+    font-size: 42px;
+    font-weight: bold;
+    margin: 8px 0 15px;
+}
+
+.progress {
+    height: 9px;
+    background: #18352E;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 82%;
+    height: 100%;
+
+    background: linear-gradient(
+        90deg,
+        #19C37D,
+        #7CE8B5
+    );
+}
+
+.skills,
+.skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.skills {
+    margin-top: 25px;
+}
+
+.skills span,
+.skill-tags span {
+    padding: 7px 11px;
+    border-radius: 7px;
+
+    background: #18352E;
+    color: #C8E3D8;
+
+    font-size: 12px;
+}
+
+.opportunity {
+    margin-top: 25px;
+    padding: 14px;
+
+    border-radius: 10px;
+    background: #102D26;
+
+    color: #C8E3D8;
+    font-size: 14px;
+}
+
+
+/* ================= COMMON SECTION ================= */
+
+.how-it-works,
+.features,
+.opportunities {
+    max-width: 1200px;
+    margin: auto;
+    padding: 90px 30px;
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-heading p {
+    color: #7CE8B5;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.section-heading h2 {
+    font-size: 38px;
+    margin-bottom: 15px;
+}
+
+.section-heading span {
+    color: #9FB5AD;
+    line-height: 1.6;
+}
+
+
+/* ================= HOW IT WORKS ================= */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.step-card {
+    padding: 28px;
+    min-height: 220px;
+
+    background: #0D2822;
+    border: 1px solid #285247;
+    border-radius: 18px;
+
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+    border-color: #19C37D;
+}
+
+.step-number {
+    color: #19C37D;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 35px;
+}
+
+.step-card h3 {
+    color: #F5FFFA;
+    font-size: 20px;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #9FB5AD;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* ================= FEATURES ================= */
+
+.feature-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.feature-card {
+    padding: 30px;
+
+    background: #0D2822;
+    border: 1px solid #285247;
+    border-radius: 18px;
+
+    transition: 0.3s;
+}
+
+.feature-card:hover {
+    transform: translateY(-8px);
+    border-color: #19C37D;
+}
+
+.feature-icon {
+    font-size: 30px;
+    margin-bottom: 22px;
+}
+
+.feature-card h3 {
+    margin-bottom: 12px;
+}
+
+.feature-card p {
+    color: #9FB5AD;
+    line-height: 1.6;
+    font-size: 14px;
+}
+
+
+/* ================= OPPORTUNITIES ================= */
+
+.opportunity-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.opportunity-card {
+    padding: 28px;
+
+    background: #0D2822;
+    border: 1px solid #285247;
+    border-radius: 18px;
+
+    transition: 0.3s;
+}
+
+.opportunity-card:hover {
+    transform: translateY(-8px);
+    border-color: #19C37D;
+}
+
+.company {
+    color: #7CE8B5;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+.opportunity-card h3 {
+    font-size: 20px;
+    margin-bottom: 20px;
+}
+
+.skill-tags {
+    margin-bottom: 20px;
+}
+
+.match {
+    color: #19C37D;
+    font-weight: bold;
+    margin-bottom: 20px;
+}
+
+.view-btn {
+    color: #D8EEE5;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.view-btn:hover {
+    color: #7CE8B5;
+}
+
+
+/* ================= CTA ================= */
+
+.cta {
+    max-width: 1000px;
+    margin: 50px auto 100px;
+    padding: 70px 30px;
+
+    text-align: center;
+
+    background:
+        linear-gradient(
+            135deg,
+            #0D3028,
+            #0B211C
+        );
+
+    border: 1px solid #285247;
+    border-radius: 25px;
+}
+
+.cta h2 {
+    font-size: 40px;
+    margin-bottom: 15px;
+}
+
+.cta p {
+    color: #9FB5AD;
+    margin-bottom: 30px;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer {
+    padding: 50px 30px;
+
+    text-align: center;
+
+    border-top: 1px solid rgba(124, 232, 181, 0.12);
+}
+
+.footer-logo {
+    font-size: 25px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+footer p {
+    color: #7F9990;
+    font-size: 14px;
+}
+
+.footer-links {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    margin: 25px 0;
+}
+
+.footer-links a {
+    color: #9FB5AD;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.footer-links a:hover {
+    color: #7CE8B5;
+}
+
+.copyright {
+    margin-top: 20px;
+}
+
+
+/* ================= RESPONSIVE ================= */
+
+@media (max-width: 900px) {
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .hero-text {
+        margin: auto;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .steps,
+    .feature-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .opportunity-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-card {
+        width: 100%;
+        max-width: 360px;
+    }
+}
+
+
+@media (max-width: 600px) {
+
+    .nav-links a:not(.login-btn) {
+        display: none;
+    }
+
+    .hero {
+        padding-top: 60px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .steps,
+    .feature-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .section-heading h2 {
+        font-size: 30px;
+    }
+
+    .cta h2 {
+        font-size: 30px;
+    }
+}

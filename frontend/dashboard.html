@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Dashboard | SkillBridge</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+    <script src="api.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            Skill<span>Bridge</span>
+        </a>
+
+        <nav class="sidebar-nav">
+
+            <a href="dashboard.html" class="nav-item active">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="skills.html" class="nav-item">
+                <span>🧠</span>
+                Skill Mapping
+            </a>
+
+            <a href="domain.html" class="nav-item">
+                <span>🎯</span>
+                Find My Domain
+            </a>
+
+            <a href="opportunities.html" class="nav-item">
+                <span>💼</span>
+                Opportunities
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="nav-item">
+                <span>←</span>
+                Home
+            </a>
+
+            <a href="login.html" class="logout" onclick="Auth.clearSession()">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <!-- TOP BAR -->
+
+        <header class="topbar">
+
+            <div>
+                <p class="page-label">
+                    STUDENT DASHBOARD
+                </p>
+
+                <h1>
+                    Welcome back, <span id="welcomeName">Student!</span> 👋
+                </h1>
+            </div>
+
+            <div class="profile-mini">
+
+                <div class="avatar" id="dashAvatar">
+                    S
+                </div>
+
+                <div>
+                    <strong id="dashName">Student</strong>
+                    <small id="dashDepartment">&nbsp;</small>
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- ================= OVERVIEW ================= -->
+
+        <section class="overview-grid">
+
+            <!-- Skill Match -->
+
+            <div class="dashboard-card match-card">
+
+                <div class="card-header">
+                    <div>
+                        <p class="card-label">
+                            OVERALL SKILL MATCH
+                        </p>
+
+                        <h2 id="overallMatch">—</h2>
+                    </div>
+
+                    <div class="card-icon">
+                        🎯
+                    </div>
+                </div>
+
+                <div class="progress">
+                    <div class="progress-fill" id="overallMatchBar"></div>
+                </div>
+
+                <p class="card-description">
+                    Your profile matches well with
+                    current opportunities.
+                </p>
+
+            </div>
+
+
+            <!-- Skills -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <p class="card-label">
+                            YOUR SKILLS
+                        </p>
+
+                        <h2 id="skillsCount">0 Skills</h2>
+                    </div>
+
+                    <div class="card-icon">
+                        🧠
+                    </div>
+
+                </div>
+
+                <div class="mini-tags" id="miniTags">
+                    <span>No skills yet</span>
+                </div>
+
+                <a href="skills.html" class="card-link">
+                    Manage Skills →
+                </a>
+
+            </div>
+
+
+            <!-- Opportunities -->
+
+            <div class="dashboard-card">
+
+                <div class="card-header">
+
+                    <div>
+                        <p class="card-label">
+                            OPPORTUNITIES
+                        </p>
+
+                        <h2 id="opportunitiesFound">0 Found</h2>
+                    </div>
+
+                    <div class="card-icon">
+                        💼
+                    </div>
+
+                </div>
+
+                <p class="card-description">
+                    Opportunities matching your
+                    current skill profile.
+                </p>
+
+                <a href="opportunities.html" class="card-link">
+                    Explore →
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= MAIN GRID ================= -->
+
+        <section class="content-grid">
+
+
+            <!-- ================= RECOMMENDATIONS ================= -->
+
+            <div class="section-box">
+
+                <div class="section-title">
+
+                    <div>
+                        <p>RECOMMENDED FOR YOU</p>
+
+                        <h2>
+                            Top Opportunities
+                        </h2>
+                    </div>
+
+                    <a href="opportunities.html">
+                        View All →
+                    </a>
+
+                </div>
+
+
+                <div id="topOpportunities">
+                    <p class="opportunity-info">Loading...</p>
+                </div>
+
+            </div>
+
+
+            <!-- ================= RIGHT COLUMN ================= -->
+
+            <div class="right-column">
+
+
+                <!-- Find My Domain -->
+
+                <div class="domain-card">
+
+                    <div class="domain-icon">
+                        🚀
+                    </div>
+
+                    <p>
+                        NOT SURE WHAT TO CHOOSE?
+                    </p>
+
+                    <h2>
+                        Find Your Domain
+                    </h2>
+
+                    <span>
+                        Discover career domains based
+                        on your skills and interests.
+                    </span>
+
+                    <a href="domain.html">
+                        Find My Domain →
+                    </a>
+
+                </div>
+
+
+                <!-- Skill Gap -->
+
+                <div class="section-box skill-gap">
+
+                    <div class="section-title">
+
+                        <div>
+                            <p>SKILL ANALYSIS</p>
+
+                            <h2>
+                                Skill Gap
+                            </h2>
+                        </div>
+
+                    </div>
+
+                    <div id="skillGapList">
+                        <p class="opportunity-info">Loading...</p>
+                    </div>
+
+                    <a href="skills.html" class="improve">
+                        Improve Your Skills →
+                    </a>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- ================= QUICK ACTIONS ================= -->
+
+        <section class="quick-actions">
+
+            <h2>
+                Quick Actions
+            </h2>
+
+            <div class="action-grid">
+
+                <a href="skills.html" class="action-card">
+                    <span>🧠</span>
+                    <div>
+                        <strong>Update Skills</strong>
+                        <small>Add or edit your skills</small>
+                    </div>
+                </a>
+
+                <a href="domain.html" class="action-card">
+                    <span>🎯</span>
+                    <div>
+                        <strong>Find My Domain</strong>
+                        <small>Discover suitable domains</small>
+                    </div>
+                </a>
+
+                <a href="opportunities.html" class="action-card">
+                    <span>💼</span>
+                    <div>
+                        <strong>Explore Jobs</strong>
+                        <small>View matching opportunities</small>
+                    </div>
+                </a>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        Auth.requireLogin();
+
+        const typeIcons = { internship: "💻", project: "🎨", job: "💼" };
+
+        function initials(name) {
+
+            if (!name) return "S";
+
+            return name
+                .trim()
+                .split(/\s+/)
+                .map(part => part.charAt(0).toUpperCase())
+                .slice(0, 2)
+                .join("");
+
+        }
+
+
+        async function loadDashboard() {
+
+            try {
+
+                const data = await Api.getDashboard();
+                const user = Auth.getUser();
+                const firstName = (data.name || "Student").split(" ")[0];
+
+                document.getElementById("welcomeName").textContent = firstName + "!";
+                document.getElementById("dashName").textContent = data.name || "Student";
+                document.getElementById("dashDepartment").textContent =
+                    data.department || "Student";
+                document.getElementById("dashAvatar").textContent = initials(data.name);
+
+                document.getElementById("overallMatch").textContent =
+                    data.overall_match_percent + "%";
+                document.getElementById("overallMatchBar").style.width =
+                    data.overall_match_percent + "%";
+
+                document.getElementById("skillsCount").textContent =
+                    data.skills_count + (data.skills_count === 1 ? " Skill" : " Skills");
+
+                const miniTags = document.getElementById("miniTags");
+                miniTags.innerHTML = data.skills.length
+                    ? data.skills.slice(0, 4).map(s => `<span>${s}</span>`).join("")
+                    : "<span>No skills yet</span>";
+
+                document.getElementById("opportunitiesFound").textContent =
+                    data.opportunities_found + " Found";
+
+                const topOpportunities = document.getElementById("topOpportunities");
+                topOpportunities.innerHTML = data.top_opportunities.length
+                    ? data.top_opportunities.map(o => `
+                        <div class="opportunity">
+
+                            <div class="opportunity-icon">
+                                ${typeIcons[o.type] || "💼"}
+                            </div>
+
+                            <div class="opportunity-info">
+
+                                <span class="company">${o.company_name}</span>
+
+                                <h3>${o.title}</h3>
+
+                                <div class="tags">
+                                    ${o.skills.slice(0, 3).map(s => `<span>${s}</span>`).join("")}
+                                </div>
+
+                            </div>
+
+                            <div class="match">
+                                <strong>${o.match_percent}%</strong>
+                                <small>Match</small>
+                            </div>
+
+                        </div>
+                    `).join("")
+                    : '<p class="opportunity-info">No opportunities available yet.</p>';
+
+                const skillGapList = document.getElementById("skillGapList");
+                skillGapList.innerHTML = data.skill_gap.length
+                    ? data.skill_gap.map(g => `
+                        <div class="gap-item">
+
+                            <div>
+                                <span>${g.skill}</span>
+                                <small>Needed in ${g.opportunities_requiring} opportunit${g.opportunities_requiring === 1 ? "y" : "ies"}</small>
+                            </div>
+
+                            <div class="gap-bar">
+                                <div style="width: ${g.gap_percent}%;"></div>
+                            </div>
+
+                        </div>
+                    `).join("")
+                    : '<p class="opportunity-info">Add skills to see your skill gap.</p>';
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        }
+
+
+        loadDashboard();
+
+    </script>
+
+</body>
+
+</html>

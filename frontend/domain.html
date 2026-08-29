@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Find My Domain | SkillBridge</title>
+
+    <link rel="stylesheet" href="domain.css">
+    <script src="api.js"></script>
+</head>
+
+<body>
+
+    <!-- SIDEBAR -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            Skill<span>Bridge</span>
+        </a>
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="skills.html" class="nav-item">
+                <span>🧠</span>
+                Skill Mapping
+            </a>
+
+            <a href="domain.html" class="nav-item active">
+                <span>🎯</span>
+                Find My Domain
+            </a>
+
+            <a href="opportunities.html" class="nav-item">
+                <span>💼</span>
+                Opportunities
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="nav-item">
+                <span>←</span>
+                Home
+            </a>
+
+            <a href="login.html" class="logout" onclick="Auth.clearSession()">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- MAIN -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="page-label">
+                    AI CAREER GUIDANCE
+                </p>
+
+                <h1>
+                    Find My <span>Domain</span>
+                </h1>
+
+                <p class="subtitle">
+                    Discover which career domain best matches
+                    your skills and interests.
+                </p>
+
+            </div>
+
+            <a href="dashboard.html" class="back-btn">
+                ← Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- INTRO -->
+
+        <section class="intro-card">
+
+            <div class="intro-icon">
+                🎯
+            </div>
+
+            <div>
+
+                <p>
+                    SMART DOMAIN RECOMMENDATION
+                </p>
+
+                <h2>
+                    Not sure which field to choose?
+                </h2>
+
+                <span>
+                    Select your skills and interests.
+                    SkillBridge will suggest suitable domains.
+                </span>
+
+            </div>
+
+        </section>
+
+
+        <!-- INPUT AREA -->
+
+        <section class="domain-box">
+
+            <div class="section-heading">
+
+                <p>
+                    STEP 01
+                </p>
+
+                <h2>
+                    Select your skills
+                </h2>
+
+                <span>
+                    Choose all the skills you know.
+                </span>
+
+            </div>
+
+
+            <div class="skill-options">
+
+                <button onclick="toggleSkill(this, 'HTML')">
+                    HTML
+                </button>
+
+                <button onclick="toggleSkill(this, 'CSS')">
+                    CSS
+                </button>
+
+                <button onclick="toggleSkill(this, 'JavaScript')">
+                    JavaScript
+                </button>
+
+                <button onclick="toggleSkill(this, 'Python')">
+                    Python
+                </button>
+
+                <button onclick="toggleSkill(this, 'Java')">
+                    Java
+                </button>
+
+                <button onclick="toggleSkill(this, 'SQL')">
+                    SQL
+                </button>
+
+                <button onclick="toggleSkill(this, 'React')">
+                    React
+                </button>
+
+                <button onclick="toggleSkill(this, 'Figma')">
+                    Figma
+                </button>
+
+                <button onclick="toggleSkill(this, 'Machine Learning')">
+                    Machine Learning
+                </button>
+
+                <button onclick="toggleSkill(this, 'Data Analysis')">
+                    Data Analysis
+                </button>
+
+            </div>
+
+
+            <!-- INTEREST -->
+
+            <div class="interest-section">
+
+                <div class="section-heading">
+
+                    <p>
+                        STEP 02
+                    </p>
+
+                    <h2>
+                        What interests you?
+                    </h2>
+
+                </div>
+
+                <div class="interest-options">
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="interest"
+                            value="development"
+                        >
+                        💻 Building Websites & Apps
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="interest"
+                            value="ai"
+                        >
+                        🤖 Artificial Intelligence
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="interest"
+                            value="data"
+                        >
+                        📊 Data & Analytics
+                    </label>
+
+                    <label>
+                        <input
+                            type="radio"
+                            name="interest"
+                            value="design"
+                        >
+                        🎨 Designing Interfaces
+                    </label>
+
+                </div>
+
+            </div>
+
+
+            <!-- ANALYZE -->
+
+            <button
+                class="analyze-btn"
+                onclick="findDomain()"
+            >
+                ✨ Find My Domain
+            </button>
+
+        </section>
+
+
+        <!-- RESULT -->
+
+        <section
+            class="result-card"
+            id="resultCard"
+        >
+
+            <div class="result-top">
+
+                <div class="result-icon">
+                    🚀
+                </div>
+
+                <div>
+
+                    <p>
+                        YOUR RECOMMENDED DOMAIN
+                    </p>
+
+                    <h2 id="domainName">
+                        Web Development
+                    </h2>
+
+                </div>
+
+                <div class="match">
+
+                    <strong id="matchPercent">
+                        92%
+                    </strong>
+
+                    <span>
+                        Match
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <div class="result-content">
+
+                <p id="domainDescription">
+                    Your selected skills show a strong
+                    connection with Web Development.
+                    This domain can be a good starting point
+                    for building websites and applications.
+                </p>
+
+                <div class="result-skills">
+
+                    <span>Recommended Skills</span>
+
+                    <div id="recommendedSkills">
+
+                        <b>HTML</b>
+                        <b>CSS</b>
+                        <b>JavaScript</b>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <a
+                href="opportunities.html"
+                class="explore-btn"
+            >
+                Explore Opportunities →
+            </a>
+
+        </section>
+
+    </main>
+
+
+    <!-- JAVASCRIPT -->
+
+    <script>
+
+        Auth.requireLogin();
+
+        let selectedSkills = [];
+
+
+        function toggleSkill(button, skill) {
+
+            button.classList.toggle("selected");
+
+            if (selectedSkills.includes(skill)) {
+
+                selectedSkills =
+                    selectedSkills.filter(
+                        item => item !== skill
+                    );
+
+            } else {
+
+                selectedSkills.push(skill);
+
+            }
+
+        }
+
+
+        async function findDomain() {
+
+            if (selectedSkills.length === 0) {
+
+                alert(
+                    "Please select at least one skill."
+                );
+
+                return;
+            }
+
+
+            const interestInput =
+                document.querySelector(
+                    'input[name="interest"]:checked'
+                );
+
+            const analyzeButton =
+                document.querySelector(".analyze-btn");
+
+            analyzeButton.disabled = true;
+            analyzeButton.textContent = "Analyzing...";
+
+            try {
+
+                const result = await Api.analyzeDomain({
+                    skills: selectedSkills,
+                    interest: interestInput ? interestInput.value : null,
+                });
+
+                document.getElementById("domainName").textContent =
+                    result.domain;
+
+                document.getElementById("matchPercent").textContent =
+                    result.match_percent + "%";
+
+                document.getElementById("domainDescription").textContent =
+                    result.description;
+
+                document.getElementById("recommendedSkills").innerHTML =
+                    result.recommended_skills.map(s => `<b>${s}</b>`).join("");
+
+                document.getElementById("resultCard").classList.add("show");
+
+                document.getElementById("resultCard").scrollIntoView({
+                    behavior: "smooth",
+                    block: "start",
+                });
+
+            } catch (err) {
+
+                alert(err.message);
+
+            } finally {
+
+                analyzeButton.disabled = false;
+                analyzeButton.textContent = "✨ Find My Domain";
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>

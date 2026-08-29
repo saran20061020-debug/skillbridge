@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Skill Mapping | SkillBridge</title>
+
+    <link rel="stylesheet" href="skills.css">
+    <script src="api.js"></script>
+</head>
+
+<body>
+
+    <!-- ================= SIDEBAR ================= -->
+
+    <aside class="sidebar">
+
+        <a href="index.html" class="logo">
+            Skill<span>Bridge</span>
+        </a>
+
+        <nav>
+
+            <a href="dashboard.html" class="nav-item">
+                <span>⌂</span>
+                Dashboard
+            </a>
+
+            <a href="skills.html" class="nav-item active">
+                <span>🧠</span>
+                Skill Mapping
+            </a>
+
+            <a href="domain.html" class="nav-item">
+                <span>🎯</span>
+                Find My Domain
+            </a>
+
+            <a href="opportunities.html" class="nav-item">
+                <span>💼</span>
+                Opportunities
+            </a>
+
+            <a href="profile.html" class="nav-item">
+                <span>👤</span>
+                My Profile
+            </a>
+
+        </nav>
+
+        <div class="sidebar-bottom">
+
+            <a href="index.html" class="nav-item">
+                <span>←</span>
+                Home
+            </a>
+
+            <a href="login.html" class="logout" onclick="Auth.clearSession()">
+                <span>↪</span>
+                Logout
+            </a>
+
+        </div>
+
+    </aside>
+
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+
+                <p class="page-label">
+                    SKILL MAPPING
+                </p>
+
+                <h1>
+                    Manage Your <span>Skills</span>
+                </h1>
+
+                <p class="subtitle">
+                    Add your skills and set your overall
+                    skill level to improve your matches.
+                </p>
+
+            </div>
+
+            <a href="dashboard.html" class="back-btn">
+                ← Dashboard
+            </a>
+
+        </header>
+
+
+        <!-- PROGRESS -->
+
+        <div class="progress-card">
+
+            <div>
+                <span class="progress-label">SKILL PROFILE STRENGTH</span>
+                <strong id="progressPercent">0%</strong>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%;"></div>
+            </div>
+
+            <p id="progressText">
+                Add skills below to strengthen your profile.
+            </p>
+
+        </div>
+
+
+        <!-- CONTENT -->
+
+        <section class="content-grid">
+
+            <!-- ADD SKILLS -->
+
+            <div class="section-box">
+
+                <div class="section-heading">
+                    <p>STEP 01</p>
+                    <h2>Add Your Skills</h2>
+                </div>
+
+                <div class="search-box">
+
+                    <input
+                        type="text"
+                        id="skillSearch"
+                        placeholder="Type a skill and press Enter (e.g. Python)"
+                    >
+
+                    <button onclick="addTypedSkill()">
+                        Add
+                    </button>
+
+                </div>
+
+                <div class="suggested" id="suggestedSkills">
+                    <span class="suggested-title">Suggested:</span>
+                </div>
+
+
+                <div class="selected-section">
+
+                    <div class="selected-title">
+                        <h3>Your Skills</h3>
+                        <span id="selectedCount">0 selected</span>
+                    </div>
+
+                    <div class="skill-list" id="skillList">
+                        <p class="empty-message">No skills added yet. Start by adding one above.</p>
+                    </div>
+
+                </div>
+
+                <button class="save-button" onclick="saveSkills()" id="saveButton">
+                    Save Skills →
+                </button>
+
+            </div>
+
+
+            <!-- SKILL LEVEL -->
+
+            <div class="section-box">
+
+                <div class="section-heading">
+                    <p>STEP 02</p>
+                    <h2>Overall Skill Level</h2>
+                </div>
+
+                <p class="level-description">
+                    Choose the level that best describes your
+                    overall proficiency across your skills.
+                    This helps us fine-tune your opportunity matches.
+                </p>
+
+                <div class="level-options">
+
+                    <label class="level-card">
+                        <input type="radio" name="level" value="Beginner" onchange="setLevel('Beginner')">
+                        <div>
+                            <strong>Beginner</strong>
+                            <span>Learning the basics, limited hands-on experience.</span>
+                        </div>
+                    </label>
+
+                    <label class="level-card">
+                        <input type="radio" name="level" value="Intermediate" onchange="setLevel('Intermediate')">
+                        <div>
+                            <strong>Intermediate</strong>
+                            <span>Comfortable building projects independently.</span>
+                        </div>
+                    </label>
+
+                    <label class="level-card">
+                        <input type="radio" name="level" value="Advanced" onchange="setLevel('Advanced')">
+                        <div>
+                            <strong>Advanced</strong>
+                            <span>Deep experience, able to mentor and lead projects.</span>
+                        </div>
+                    </label>
+
+                </div>
+
+                <div class="tip-card">
+                    <div class="tip-icon">💡</div>
+                    <div>
+                        <strong>Tip</strong>
+                        <p>
+                            Keep your skills updated regularly — opportunity
+                            matches and your recommended domain are based on
+                            what's saved here.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ================= JAVASCRIPT ================= -->
+
+    <script>
+
+        Auth.requireLogin();
+
+        let catalog = [];
+        let mySkills = [];
+        let myLevel = "Beginner";
+
+        function renderSuggested() {
+
+            const container = document.getElementById("suggestedSkills");
+            container.innerHTML = '<span class="suggested-title">Suggested:</span>';
+
+            catalog
+                .filter(skill => !mySkills.includes(skill))
+                .slice(0, 14)
+                .forEach(skill => {
+
+                    const btn = document.createElement("button");
+                    btn.textContent = skill;
+                    btn.onclick = () => addSkill(skill);
+                    container.appendChild(btn);
+
+                });
+
+        }
+
+        function renderSelected() {
+
+            const list = document.getElementById("skillList");
+
+            document.getElementById("selectedCount").textContent =
+                mySkills.length + (mySkills.length === 1 ? " selected" : " selected");
+
+            list.innerHTML = mySkills.length
+                ? mySkills.map(skill => `
+                    <div class="skill-tag">
+                        <span>${skill}</span>
+                        <button onclick="removeSkill('${skill.replace(/'/g, "\\'")}')">×</button>
+                    </div>
+                `).join("")
+                : '<p class="empty-message">No skills added yet. Start by adding one above.</p>';
+
+            const percent = Math.min(100, mySkills.length * 10);
+            document.getElementById("progressPercent").textContent = percent + "%";
+            document.getElementById("progressFill").style.width = percent + "%";
+            document.getElementById("progressText").textContent =
+                mySkills.length
+                    ? `You've added ${mySkills.length} skill${mySkills.length === 1 ? "" : "s"}. Keep going!`
+                    : "Add skills below to strengthen your profile.";
+
+            renderSuggested();
+
+        }
+
+        function addSkill(skill) {
+
+            const clean = skill.trim();
+            if (!clean) return;
+
+            const exists = mySkills.some(s => s.toLowerCase() === clean.toLowerCase());
+            if (exists) return;
+
+            mySkills.push(clean);
+
+            if (!catalog.some(s => s.toLowerCase() === clean.toLowerCase())) {
+                catalog.push(clean);
+            }
+
+            renderSelected();
+
+        }
+
+        function addTypedSkill() {
+
+            const input = document.getElementById("skillSearch");
+            addSkill(input.value);
+            input.value = "";
+            input.focus();
+
+        }
+
+        function removeSkill(skill) {
+
+            mySkills = mySkills.filter(s => s !== skill);
+            renderSelected();
+
+        }
+
+        function setLevel(level) {
+            myLevel = level;
+        }
+
+        document.getElementById("skillSearch").addEventListener("keydown", (event) => {
+
+            if (event.key === "Enter") {
+                event.preventDefault();
+                addTypedSkill();
+            }
+
+        });
+
+        async function loadSkills() {
+
+            try {
+
+                const [catalogRes, mineRes] = await Promise.all([
+                    Api.getSkillCatalog(),
+                    Api.getMySkills(),
+                ]);
+
+                catalog = catalogRes.skills || [];
+                mySkills = (mineRes.skills || []).slice();
+                myLevel = mineRes.level || "Beginner";
+
+                const levelInput = document.querySelector(`input[name="level"][value="${myLevel}"]`);
+                if (levelInput) levelInput.checked = true;
+
+                renderSelected();
+
+            } catch (err) {
+
+                alert(err.message);
+
+            }
+
+        }
+
+        async function saveSkills() {
+
+            const saveButton = document.getElementById("saveButton");
+            saveButton.disabled = true;
+            saveButton.textContent = "Saving...";
+
+            try {
+
+                await Api.saveSkills({ skills: mySkills, level: myLevel });
+                alert("Skills updated successfully!");
+
+            } catch (err) {
+
+                alert(err.message);
+
+            } finally {
+
+                saveButton.disabled = false;
+                saveButton.textContent = "Save Skills →";
+
+            }
+
+        }
+
+        loadSkills();
+
+    </script>
+
+</body>
+
+</html>
